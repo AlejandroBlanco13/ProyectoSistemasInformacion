@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   CheckCircle2,
   TrendingUp,
@@ -302,10 +303,10 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
               >
-                <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-colors duration-300">
-                  <CardContent className="p-6">
+                <Card className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/15 transition-colors duration-300 h-full">
+                  <CardContent className="p-6 h-full flex flex-col">
                     <h3 className="text-2xl font-semibold mb-3 text-white">{impact.title}</h3>
-                    <p className="text-blue-100">{impact.description}</p>
+                    <p className="text-blue-100 flex-grow">{impact.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -326,6 +327,291 @@ export default function Home() {
                 className="rounded-xl shadow-2xl"
               />
             </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Desarrollo del Proyecto - Tabs Section */}
+      <section className="py-16 sm:py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Desarrollo del Proyecto</h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Fundamentos teóricos y metodologías que sustentan nuestra propuesta de estandarización
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <Tabs defaultValue="normativas" className="w-full">
+              <TabsList className="grid w-full grid-cols-2 lg:grid-cols-3 mb-8">
+                <TabsTrigger value="normativas" className="text-sm">Normativas ISO</TabsTrigger>
+                <TabsTrigger value="organismos" className="text-sm">Organismos</TabsTrigger>
+                <TabsTrigger value="normas" className="text-sm">Principales Normas</TabsTrigger>
+                <TabsTrigger value="lean" className="text-sm">Lean Manufacturing</TabsTrigger>
+                <TabsTrigger value="sixsigma" className="text-sm">Six Sigma</TabsTrigger>
+                <TabsTrigger value="itil" className="text-sm">ITIL</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="normativas" className="mt-6">
+                <Card className="p-6">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">Normativas Internacionales de Estandarización de Procesos</h3>
+                  <div className="space-y-4 text-slate-700">
+                    <p>
+                      La estandarización consiste en unificar características, procedimientos y métodos para asegurar que las actividades empresariales sigan criterios uniformes y eficientes.
+                    </p>
+                    <p>
+                      Se busca documentar procesos, definir responsabilidades y mantener el orden operativo, con el fin de agregar valor y mejorar continuamente dentro de las organizaciones.
+                    </p>
+                  </div>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="organismos" className="mt-6">
+                <Card className="p-6">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">Organismos Internacionales de Normalización</h3>
+                  <div className="space-y-4 text-slate-700">
+                    <p>
+                      El documento destaca a la <strong>ISO (International Organization for Standardization)</strong> como el principal referente mundial.
+                    </p>
+                    <div className="grid md:grid-cols-2 gap-6 mt-6">
+                      <div>
+                        <h4 className="font-semibold text-slate-900 mb-2">Fundación:</h4>
+                        <p>1947, tras la Segunda Guerra Mundial.</p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-900 mb-2">Propósito:</h4>
+                        <p>Crear normas internacionales que aseguren calidad, seguridad y eficiencia.</p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-900 mb-2">Proceso de creación:</h4>
+                        <p>Involucra comités técnicos, consenso internacional y revisión periódica cada 5 años.</p>
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-900 mb-2">Cobertura actual:</h4>
+                        <p>Más de 25,000 normas aplicables a diferentes industrias.</p>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="normas" className="mt-6">
+                <Card className="p-6">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">Principales Normas ISO</h3>
+                  <div className="space-y-6 text-slate-700">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <h4 className="font-semibold text-slate-900 mb-2">ISO 9001 (Calidad)</h4>
+                          <p>Mejora la satisfacción del cliente y promueve la mejora continua.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-slate-900 mb-2">ISO 14001 (Medio ambiente)</h4>
+                          <p>Ayuda a reducir la contaminación y fomenta la sostenibilidad.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-slate-900 mb-2">ISO 45001 / OHSAS 18001 (Seguridad y salud)</h4>
+                          <p>Promueven ambientes laborales seguros y gestión de riesgos.</p>
+                        </div>
+                      </div>
+                      <div className="space-y-4">
+                        <div>
+                          <h4 className="font-semibold text-slate-900 mb-2">ISO 27001 (Seguridad de la información)</h4>
+                          <p>Protege la confidencialidad, integridad y disponibilidad de los datos.</p>
+                        </div>
+                        <div>
+                          <h4 className="font-semibold text-slate-900 mb-2">ISO 50001 (Eficiencia energética)</h4>
+                          <p>Impulsa un uso responsable y eficiente de la energía.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+                      <h4 className="font-semibold text-slate-900 mb-2">Beneficios:</h4>
+                      <p>Eficiencia operativa, calidad, cumplimiento legal y reputación internacional.</p>
+                    </div>
+                    <div className="p-4 bg-amber-50 rounded-lg">
+                      <h4 className="font-semibold text-slate-900 mb-2">Desafíos:</h4>
+                      <p>Costos iniciales altos, carga administrativa y tiempo prolongado de implementación.</p>
+                    </div>
+                    <div className="p-4 bg-green-50 rounded-lg">
+                      <h4 className="font-semibold text-slate-900 mb-2">Caso de éxito:</h4>
+                      <p>Toyota, al aplicar la ISO 14001, logró reducir emisiones, consumo de energía y residuos industriales.</p>
+                    </div>
+                  </div>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="lean" className="mt-6">
+                <Card className="p-6">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">Lean Manufacturing</h3>
+                  <div className="space-y-6 text-slate-700">
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Origen:</h4>
+                      <p>Inspirado en el sistema de producción de Toyota, desarrollado tras la Segunda Guerra Mundial.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Filosofía:</h4>
+                      <p>"Hacer más con menos" eliminando desperdicios y mejorando el flujo de trabajo.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Principios clave:</h4>
+                      <div className="grid md:grid-cols-2 gap-4 mt-4">
+                        <div>
+                          <h5 className="font-medium text-slate-900 mb-1">Just in Time:</h5>
+                          <p className="text-sm">Producir solo lo necesario, cuando se necesita.</p>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-slate-900 mb-1">Valor y desperdicio:</h5>
+                          <p className="text-sm">Identificar actividades que no agregan valor.</p>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-slate-900 mb-1">Flexibilidad:</h5>
+                          <p className="text-sm">Adaptarse rápidamente al mercado.</p>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-slate-900 mb-1">Kaizen:</h5>
+                          <p className="text-sm">Mejora continua con participación de todos los empleados.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Herramientas:</h4>
+                      <p>TQM, JIT, Kaizen, TOC, KPI y Kanban.</p>
+                    </div>
+                    <div className="p-4 bg-green-50 rounded-lg">
+                      <h4 className="font-semibold text-slate-900 mb-2">Beneficios:</h4>
+                      <p>Reducción de costos, aumento de calidad y mayor satisfacción del cliente.</p>
+                    </div>
+                  </div>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="sixsigma" className="mt-6">
+                <Card className="p-6">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">Six Sigma</h3>
+                  <div className="space-y-6 text-slate-700">
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Origen:</h4>
+                      <p>Creado en 1986 por Bill Smith en Motorola.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Objetivo:</h4>
+                      <p>Reducir la variabilidad y defectos en los procesos mediante análisis estadístico.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Metodología DMAIC:</h4>
+                      <div className="grid md:grid-cols-5 gap-4 mt-4">
+                        <div className="text-center p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">Definir</h5>
+                          <p className="text-sm">el problema</p>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">Medir</h5>
+                          <p className="text-sm">datos del proceso</p>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">Analizar</h5>
+                          <p className="text-sm">causas raíz</p>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">Mejorar</h5>
+                          <p className="text-sm">procesos</p>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">Controlar</h5>
+                          <p className="text-sm">resultados</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Roles (niveles de certificación):</h4>
+                      <p>White, Yellow, Green, Black y Master Black Belt.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Enfoque:</h4>
+                      <p>Centrado en el cliente, control de calidad y toma de decisiones basadas en datos.</p>
+                    </div>
+                  </div>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="itil" className="mt-6">
+                <Card className="p-6">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">ITIL (Information Technology Infrastructure Library)</h3>
+                  <div className="space-y-6 text-slate-700">
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Origen:</h4>
+                      <p>Creado en los años 80 por el gobierno del Reino Unido.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Propósito:</h4>
+                      <p>Gestionar los servicios de TI mediante buenas prácticas que alineen la tecnología con los objetivos del negocio.</p>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Evolución:</h4>
+                      <div className="space-y-3 mt-4">
+                        <div className="p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">ITIL v1:</h5>
+                          <p className="text-sm">Operación básica de TI.</p>
+                        </div>
+                        <div className="p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">ITIL v2:</h5>
+                          <p className="text-sm">Simplificación y organización de la biblioteca.</p>
+                        </div>
+                        <div className="p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">ITIL v3:</h5>
+                          <p className="text-sm">Introducción del ciclo de vida del servicio.</p>
+                        </div>
+                        <div className="p-3 bg-blue-50 rounded-lg">
+                          <h5 className="font-medium text-slate-900 mb-1">ITIL v4:</h5>
+                          <p className="text-sm">Integración de metodologías ágiles, DevOps y Lean IT.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-slate-900 mb-2">Estructura del ciclo de vida:</h4>
+                      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+                        <div className="p-3 bg-green-50 rounded-lg text-center">
+                          <h5 className="font-medium text-slate-900 mb-1">Estrategia</h5>
+                          <p className="text-sm">del servicio</p>
+                        </div>
+                        <div className="p-3 bg-green-50 rounded-lg text-center">
+                          <h5 className="font-medium text-slate-900 mb-1">Diseño</h5>
+                          <p className="text-sm">del servicio</p>
+                        </div>
+                        <div className="p-3 bg-green-50 rounded-lg text-center">
+                          <h5 className="font-medium text-slate-900 mb-1">Transición</h5>
+                          <p className="text-sm">del servicio</p>
+                        </div>
+                        <div className="p-3 bg-green-50 rounded-lg text-center">
+                          <h5 className="font-medium text-slate-900 mb-1">Operación</h5>
+                          <p className="text-sm">del servicio</p>
+                        </div>
+                        <div className="p-3 bg-green-50 rounded-lg text-center md:col-span-2 lg:col-span-1">
+                          <h5 className="font-medium text-slate-900 mb-1">Mejora continua</h5>
+                          <p className="text-sm">del servicio</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-green-50 rounded-lg">
+                      <h4 className="font-semibold text-slate-900 mb-2">Beneficio clave:</h4>
+                      <p>Crear valor constante, eficiencia en la gestión y adaptación a los cambios tecnológicos.</p>
+                    </div>
+                  </div>
+                </Card>
+              </TabsContent>
+            </Tabs>
           </motion.div>
         </div>
       </section>
