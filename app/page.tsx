@@ -15,6 +15,7 @@ import {
   Users,
   LineChart,
   ArrowRight,
+  BookOpen,
 } from "lucide-react"
 import { motion } from "framer-motion"
 import Link from "next/link"
@@ -192,28 +193,172 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Objetivos Button Section */}
-      <section className="py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      {/* Video Section */}
+      <section className="py-16 sm:py-24 bg-slate-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+              Presentación del Proyecto
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Descubre más sobre nuestra metodología de estandarización a través de este video explicativo
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative"
+          >
+            <Card className="overflow-hidden shadow-2xl">
+              <CardContent className="p-0">
+                <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                  <iframe
+                    className="absolute top-0 left-0 w-full h-full"
+                    src="https://www.youtube.com/embed/mRvV0abd4Xo"
+                    title="Estandarización de Procesos e Inventarios - Presentación del Proyecto"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Navigation Buttons Section */}
+      <section className="py-12 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
           >
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
-              Conoce nuestros Objetivos
+              Explora Nuestro Proyecto
             </h2>
-            <p className="text-lg text-slate-600 mb-8 max-w-2xl mx-auto">
-              Descubre las metas específicas y generales que guían nuestra metodología de estandarización
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Descubre los fundamentos teóricos, objetivos y metodologías de nuestra propuesta
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Marco Teórico Button */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <Card className="hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
+                <CardContent className="p-6 text-center flex flex-col flex-grow">
+                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <BookOpen className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-3">Marco Teórico</h3>
+                  <p className="text-slate-600 mb-6 flex-grow">
+                    Fundamentos teóricos y metodologías que sustentan la estandarización de procesos
+                  </p>
+                  <Link href="/marco-teorico">
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                      Explorar Marco Teórico
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Objetivos Button */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <Card className="hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
+                <CardContent className="p-6 text-center flex flex-col flex-grow">
+                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Target className="h-8 w-8 text-green-600" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-3">Objetivos</h3>
+                  <p className="text-slate-600 mb-6 flex-grow">
+                    Metas específicas y generales que guían nuestra metodología de estandarización
             </p>
             <Link href="/objetivos">
-              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-6 h-auto">
-                Ver Objetivos Específicos y Generales
-                <ArrowRight className="ml-2 h-5 w-5" />
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+                      Ver Objetivos
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Introducción Button */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <Card className="hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
+                <CardContent className="p-6 text-center flex flex-col flex-grow">
+                  <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <TrendingUp className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-3">Introducción</h3>
+                  <p className="text-slate-600 mb-6 flex-grow">
+                    Conceptos fundamentales y metodologías clave de la estandarización
+                  </p>
+                  <Link href="/introduccion">
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                      Ver Introducción
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Conclusiones Button */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              <Card className="hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
+                <CardContent className="p-6 text-center flex flex-col flex-grow">
+                  <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 className="h-8 w-8 text-orange-600" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-3">Conclusiones</h3>
+                  <p className="text-slate-600 mb-6 flex-grow">
+                    Síntesis de hallazgos y resultados de la investigación sobre estandarización
+                  </p>
+                  <Link href="/conclusiones">
+                    <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white">
+                      Ver Conclusiones
+                      <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
+                </CardContent>
+              </Card>
           </motion.div>
+          </div>
         </div>
       </section>
 
